@@ -31,7 +31,7 @@ def severity_badge(severity: str) -> str:
 
 
 def demo_warning(message: str = "Synthetic benchmark replay · not live network traffic") -> None:
-    st.warning(message, icon="ⓘ")
+    st.warning(message)
 
 
 def footer() -> None:
