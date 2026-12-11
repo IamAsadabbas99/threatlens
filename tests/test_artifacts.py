@@ -144,3 +144,14 @@ def test_saved_metadata_is_json_serialisable(tmp_path):
     loaded = json.loads((tmp_path / "model_metadata.json").read_text(encoding="utf-8"))
 
     assert loaded["seed"] == 42
+
+
+def test_unsupported_artifact_version_fails_on_load(tmp_path):
+    binary, multiclass, preprocessor, metadata = _tiny_bundle()
+    save_artifact_bundle(binary, multiclass, preprocessor, metadata, tmp_path)
+
+    metadata["artifact_version"] = 999
+    (tmp_path / "model_metadata.json").write_text(json.dumps(metadata), encoding="utf-8")
+
+    with pytest.raises(ArtifactMismatchError, match="artifact_version"):
+        load_artifact_bundle(tmp_path)

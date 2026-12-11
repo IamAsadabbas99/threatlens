@@ -42,6 +42,10 @@ def validate_metadata(metadata: dict[str, Any], preprocessor: FlowPreprocessor) 
     missing = [key for key in REQUIRED_METADATA_KEYS if key not in metadata]
     if missing:
         raise ArtifactMismatchError(f"metadata missing required keys: {missing}")
+    if type(metadata["artifact_version"]) is not int or metadata["artifact_version"] != 1:
+        raise ArtifactMismatchError(
+            f"unsupported artifact_version: {metadata['artifact_version']!r}; expected 1"
+        )
 
     metadata_features = metadata["feature_names"]
     fitted_features = preprocessor.feature_names_
