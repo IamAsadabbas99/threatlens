@@ -16,3 +16,6 @@ reports/*.tmp
 .ruff_cache
 .superpowers
 README.md
+.env
+.env.*
+.streamlit/secrets.toml
