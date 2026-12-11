@@ -1,0 +1,47 @@
+{
+  "benign_rows": 2073680,
+  "duplicates_removed": 331200,
+  "family_counts": {
+    "BENIGN": 2073680,
+    "Bot": 1953,
+    "Brute Force": 9152,
+    "DDoS": 128016,
+    "DoS": 193733,
+    "Other": 47,
+    "PortScan": 90819,
+    "Web Attack": 2143
+  },
+  "feature_count": 78,
+  "inf_values_replaced": 2773,
+  "label_counts": {
+    "BENIGN": 2073680,
+    "Bot": 1953,
+    "DDoS": 128016,
+    "DoS GoldenEye": 10282,
+    "DoS Hulk": 172849,
+    "DoS Slowhttptest": 5228,
+    "DoS slowloris": 5374,
+    "FTP - Patator": 5933,
+    "Heartbleed": 11,
+    "Infiltration": 36,
+    "PortScan": 90819,
+    "SSH - Patator": 3219,
+    "Web Attack - Brute Force": 1470,
+    "Web Attack - Sql Injection": 21,
+    "Web Attack - XSS": 652
+  },
+  "malicious_rows": 425863,
+  "missing_values_by_feature": {
+    "Flow Bytes/s": 1563,
+    "Flow Packets/s": 1563
+  },
+  "rows_after_duplicates": 2499543,
+  "rows_loaded": 2830743,
+  "source_day_counts": {
+    "Friday": 593340,
+    "Monday": 502906,
+    "Thursday": 394469,
+    "Tuesday": 414348,
+    "Wednesday": 594480
+  }
+}

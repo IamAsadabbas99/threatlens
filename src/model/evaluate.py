@@ -2,8 +2,9 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Sequence
 from pathlib import Path
-from typing import Any, Iterable, Sequence
+from typing import Any
 
 import matplotlib
 
@@ -46,6 +47,30 @@ def _as_binary_arrays(
     return truth, scores
 
 
+MAX_CURVE_POINTS = 2000
+
+
+def compact_curve_payload(
+    curve: dict[str, list[float]], max_points: int = MAX_CURVE_POINTS
+) -> dict[str, list[float]]:
+    """Downsample aligned curve series while preserving their first and last points."""
+
+    if max_points < 2:
+        raise ValueError("max_points must be at least 2")
+    if not curve:
+        return curve
+
+    lengths = {len(values) for values in curve.values()}
+    if len(lengths) != 1:
+        raise ValueError("curve series must have matching lengths")
+    size = lengths.pop()
+    if size <= max_points:
+        return curve
+
+    indices = np.linspace(0, size - 1, num=max_points, dtype=np.int64)
+    return {name: [float(values[index]) for index in indices] for name, values in curve.items()}
+
+
 def _curve_payload(
     truth: np.ndarray, scores: np.ndarray
 ) -> tuple[dict[str, list[float]], dict[str, list[float]]]:
@@ -55,13 +80,16 @@ def _curve_payload(
 
     fpr, tpr, _ = roc_curve(truth, scores)
     precision, recall, _ = precision_recall_curve(truth, scores)
-    return (
-        {"fpr": [float(value) for value in fpr], "tpr": [float(value) for value in tpr]},
+    roc_payload = compact_curve_payload(
+        {"fpr": [float(value) for value in fpr], "tpr": [float(value) for value in tpr]}
+    )
+    pr_payload = compact_curve_payload(
         {
             "precision": [float(value) for value in precision],
             "recall": [float(value) for value in recall],
-        },
+        }
     )
+    return roc_payload, pr_payload
 
 
 def binary_metrics(
@@ -179,9 +207,7 @@ def multiclass_metrics(
     return {
         "accuracy": float(accuracy_score(encoded, predictions)),
         "macro_f1": float(f1_score(encoded, predictions, average="macro", zero_division=0)),
-        "weighted_f1": float(
-            f1_score(encoded, predictions, average="weighted", zero_division=0)
-        ),
+        "weighted_f1": float(f1_score(encoded, predictions, average="weighted", zero_division=0)),
         "per_class": per_class,
         "confusion_matrix": matrix.astype(int).tolist(),
         "class_names": names,

@@ -81,9 +81,7 @@ def test_multiclass_metrics_report_per_class_support():
 
 
 def test_save_evaluation_figures_writes_three_pngs(tmp_path):
-    metrics = binary_metrics(
-        np.array([0, 0, 1, 1]), np.array([0.1, 0.2, 0.9, 0.8])
-    )
+    metrics = binary_metrics(np.array([0, 0, 1, 1]), np.array([0.1, 0.2, 0.9, 0.8]))
 
     paths = save_evaluation_figures(metrics, tmp_path)
 

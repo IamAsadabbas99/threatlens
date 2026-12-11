@@ -20,7 +20,9 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-DATASET_URL = "https://huggingface.co/datasets/bencorn/CICIDS2017/resolve/main/csvs/MachineLearningCSV.zip"
+DATASET_URL = (
+    "https://huggingface.co/datasets/bencorn/CICIDS2017/resolve/main/csvs/MachineLearningCSV.zip"
+)
 EXPECTED_SHA256 = "c3f26274b36c837ccf28ffd2dbf4582941c30b3ee70a635c6e5b2f87c4727928"
 ARCHIVE_NAME = "MachineLearningCSV.zip"
 EXTRACT_DIR_NAME = "MachineLearningCVE"
@@ -57,7 +59,9 @@ def download(url: str, destination: Path) -> None:
                 written += len(chunk)
                 if total:
                     percent = written * 100 / total
-                    print(f"\r  {written / 1e6:7.1f} / {total / 1e6:.1f} MB ({percent:5.1f}%)", end="")
+                    print(
+                        f"\r  {written / 1e6:7.1f} / {total / 1e6:.1f} MB ({percent:5.1f}%)", end=""
+                    )
     if total:
         print()
     partial.replace(destination)

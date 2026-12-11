@@ -24,8 +24,13 @@ def _families_frame(rows: int = 400, seed: int = 7) -> pd.DataFrame:
 
 def _temporal_frame() -> pd.DataFrame:
     frames = []
-    for day, rows in [("Monday", 100), ("Tuesday", 90), ("Wednesday", 90), ("Thursday", 80),
-                      ("Friday", 120)]:
+    for day, rows in [
+        ("Monday", 100),
+        ("Tuesday", 90),
+        ("Wednesday", 90),
+        ("Thursday", 80),
+        ("Friday", 120),
+    ]:
         frame = _families_frame(rows=rows, seed=rows)
         frame["source_day"] = day
         frames.append(frame)

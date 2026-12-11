@@ -96,9 +96,11 @@ def stratified_sample(
     rng = np.random.default_rng(seed)
 
     parts: list[pd.DataFrame] = []
-    for key, count in counts.items():
+    for key, _count in counts.items():
         group = work[work[stratify_column].astype(str) == key]
-        take = group.sample(n=min(allocation[key], len(group)), random_state=int(rng.integers(2**31)))
+        take = group.sample(
+            n=min(allocation[key], len(group)), random_state=int(rng.integers(2**31))
+        )
         parts.append(take)
 
     sampled = pd.concat(parts).sort_index()
@@ -126,7 +128,7 @@ def split_train_validation_test(
     test_parts: list[pd.DataFrame] = []
     rng = np.random.default_rng(seed)
 
-    for key, group in frame.groupby(frame[stratify_column].astype(str), sort=True):
+    for _key, group in frame.groupby(frame[stratify_column].astype(str), sort=True):
         group = group.sample(frac=1.0, random_state=int(rng.integers(2**31)))
         rows = len(group)
         if rows == 1:

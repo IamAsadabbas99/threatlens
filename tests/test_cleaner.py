@@ -47,7 +47,12 @@ def test_clean_dataset_maps_attack_families_and_binary_target():
     families = result.frame["AttackFamily"].tolist()
     assert families == ["BENIGN", "Web Attack", "Other", "Other"]
     assert result.frame["is_malicious"].tolist() == [0, 1, 1, 1]
-    assert result.frame["Label"].tolist() == ["BENIGN", "Web Attack - XSS", "Infiltration", "Heartbleed"]
+    assert result.frame["Label"].tolist() == [
+        "BENIGN",
+        "Web Attack - XSS",
+        "Infiltration",
+        "Heartbleed",
+    ]
 
 
 def test_feature_columns_exclude_targets_and_metadata():
