@@ -570,7 +570,7 @@ git commit -m "docs: add portfolio README, model card, and screenshots"
 - Git remote configuration
 
 **Interfaces:**
-- GitHub account: `asadabbasg1050-dev` (stored credential available).
+- GitHub account: `IamAsadabbas99` (verified Git Credential Manager account).
 - Repository target: `threatlens` (confirm availability; fall back to `ai-threat-detection-dashboard`).
 - Produce public repository with all commits, green CI, and optionally published GHCR images.
 - No secrets in Git history.
