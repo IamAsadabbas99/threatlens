@@ -91,7 +91,7 @@ python scripts/capture_screenshots.py
 
 For a hosted setup, deploy the API container from `docker/Dockerfile.api` and make its health endpoint reachable to the dashboard. Deploy the Streamlit app from `src/dashboard/app.py` (Streamlit Community Cloud or another Python host) with the committed `artifacts/model_metadata.json` and `reports/` files present. Set `THREATLENS_API_URL` to the hosted API URL and configure that API’s `THREATLENS_CORS_ORIGINS` to the exact dashboard origin. Keep the API private or behind appropriate access controls; the current prototype does not implement user authentication.
 
-Docker Compose is the supported all-local deployment. Optional GHCR image publishing can be added after a maintainer configures the repository workflow and release credentials; **no hosted images or live service are currently claimed**.
+Docker Compose is the supported all-local deployment. Pushing a semantic version tag such as `v1.0.0` triggers `.github/workflows/publish-images.yml`, which builds API and dashboard images in GitHub Container Registry (GHCR). GitHub may require an owner to make first-published packages public in the package settings. No hosted live service is currently claimed.
 
 ## Train and evaluate CICIDS2017
 
