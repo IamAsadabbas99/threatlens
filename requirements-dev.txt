@@ -1,6 +1,6 @@
--r train.txt
--r api.txt
--r dashboard.txt
+-r requirements/train.txt
+-r requirements/api.txt
+-r requirements/dashboard.txt
 pytest==8.3.4
 httpx==0.28.1
 ruff==0.8.4
