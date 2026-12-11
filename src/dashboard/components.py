@@ -31,7 +31,11 @@ def severity_badge(severity: str) -> str:
 
 
 def demo_warning(message: str = "Synthetic benchmark replay · not live network traffic") -> None:
-    st.warning(message)
+    st.markdown(
+        f'<div class="tl-demo-banner" role="note"><strong>DATA NOTE</strong>'
+        f"<span>{escape(message)}</span></div>",
+        unsafe_allow_html=True,
+    )
 
 
 def footer() -> None:

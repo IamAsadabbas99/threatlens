@@ -12,8 +12,6 @@ from src.dashboard.components import demo_warning, footer, metric_cards, page_he
 from src.dashboard.data import DashboardDataError, filter_alerts, load_demo_flows
 from src.dashboard.theme import apply_theme
 
-st.set_page_config(page_title="ThreatLens · Alerts", page_icon="◈", layout="wide")
-
 
 @st.cache_data(show_spinner=False)
 def _cached_demo(path: str) -> pd.DataFrame:

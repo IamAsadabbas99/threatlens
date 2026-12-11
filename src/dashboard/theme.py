@@ -40,6 +40,8 @@ def apply_theme() -> None:
           .tl-rule {{ border: 0; border-top: 1px solid {COLORS['border']}; margin: 1.1rem 0 1.35rem; }}
           .tl-badge {{ display: inline-flex; align-items: center; gap: .45rem; border: 1px solid {COLORS['border']}; border-radius: 999px; padding: .32rem .62rem; color: {COLORS['muted']}; font: 600 .68rem ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .04em; }}
           .tl-badge-dot {{ width: .42rem; height: .42rem; background: {COLORS['accent']}; border-radius: 50%; display: inline-block; }}
+          .tl-demo-banner {{ display: flex; flex-wrap: wrap; align-items: baseline; gap: .75rem; background: #19242d; border: 1px solid #665a3b; border-left: 4px solid {COLORS['amber']}; border-radius: 8px; padding: .8rem 1rem; color: {COLORS['text']}; margin: .75rem 0 1rem; }}
+          .tl-demo-banner strong {{ color: {COLORS['amber']}; font: 650 .68rem ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .08em; }}
           .tl-footer {{ border-top: 1px solid {COLORS['border']}; margin-top: 2.25rem; padding-top: 1rem; color: {COLORS['muted']}; font-size: .78rem; }}
           .tl-severity {{ display: inline-block; min-width: 4.7rem; text-align: center; padding: .22rem .5rem; border-radius: 999px; font: 650 .7rem ui-monospace, SFMono-Regular, Consolas, monospace; text-transform: uppercase; border: 1px solid currentColor; }}
           .tl-severity-high {{ color: {COLORS['red']}; background: rgba(233, 132, 132, .09); }}

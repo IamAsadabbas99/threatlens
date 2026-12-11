@@ -16,8 +16,6 @@ from src.dashboard.components import demo_warning, footer, metric_cards, page_he
 from src.dashboard.data import DashboardDataError, load_demo_flows
 from src.dashboard.theme import COLORS, apply_theme
 
-st.set_page_config(page_title="ThreatLens · Flow Inspector", page_icon="◈", layout="wide")
-
 
 @st.cache_data(show_spinner=False)
 def _cached_demo(path: str) -> pd.DataFrame:
